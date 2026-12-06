@@ -14,5 +14,9 @@ use Illuminate\Support\Facades\Route;
 */
 
 Route::get('/', function () {
-    return view('welcome');
+    return redirect()->route('login');
+});
+Route::middleware('auth')->group(function () {
+    Route::get('/soucialgames', fn() => 'ソーシャルゲーム一覧（準備中)')->name('socialgames.index');
+    Route::get('/gamegachas', fn() => 'ガチャ一覧（準備中)')->name('gamegachas.index');
 });
