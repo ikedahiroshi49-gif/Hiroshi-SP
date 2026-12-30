@@ -20,16 +20,21 @@
                             {{ $socialgame->name }}
                         </h2>
                     </div>
-                    <div class="flex space-x-2">
+                    <div class="flex space-x-2 shrink-0">
+                        <a href="{{ route('socialgames.show', $socialgame) }}"
+                            class="bg-emerald-500 hover:bg-emerald-600 text-white px-3 py-1 rounded text-sm whitespace-nowrap">
+                            詳細
+                        </a>
                         <a href="{{ route('socialgames.edit', $socialgame) }}"
-                            class="bg-gray-500 hover:bg-gray-600 text-white px-3 py-1 rounded text-sm">
+                            class="bg-gray-500 hover:bg-gray-600 text-white px-3 py-1 rounded text-sm whitespace-nowrap">
                             編集
                         </a>
                         <form action="{{ route('socialgames.destroy', $socialgame) }}" method="POST"
                             onsubmit="return confirm('本当に削除しますか？');">
                             @csrf
                             @method('DELETE')
-                            <button type="submit" class="bg-red-500 hover:bg-red-600 text-white px-3 py-1 rounded text-sm">
+                            <button type="submit"
+                                class="bg-red-500 hover:bg-red-600 text-white px-3 py-1 rounded text-sm whitespace-nowrap">
                                 削除
                             </button>
                         </form>

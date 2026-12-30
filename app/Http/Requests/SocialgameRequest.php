@@ -3,7 +3,7 @@
 namespace App\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
-use TijsVerkoyen\CssToInlineStyles\Css\Rule\Rule;
+use Illuminate\Validation\Rule;
 
 class SocialgameRequest extends FormRequest
 {

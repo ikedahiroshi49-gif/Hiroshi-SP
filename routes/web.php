@@ -1,5 +1,8 @@
 <?php
 
+use App\Http\Controllers\GamegachaController;
+use App\Http\Controllers\Offical_Gacha_RateController;
+use App\Http\Controllers\SocialgameController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -17,6 +20,13 @@ Route::get('/', function () {
     return redirect()->route('login');
 });
 Route::middleware('auth')->group(function () {
-    Route::get('/soucialgames', fn() => 'ソーシャルゲーム一覧（準備中)')->name('socialgames.index');
-    Route::get('/gamegachas', fn() => 'ガチャ一覧（準備中)')->name('gamegachas.index');
+    Route::resource('socialgames', SocialgameController::class);
+    Route::get('gamegachas/{gamegacha}/add', [GamegachaController::class, 'addForm'])
+        ->name('gamegachas.addForm');
+    Route::patch('gamegachas/{gamegacha}/add', [GamegachaController::class, 'add'])
+        ->name('gamegachas.add');
+    Route::resource('gamegachas', GamegachaController::class);
+    Route::resource('gamegachas.offical_gacha_rates', Offical_Gacha_RateController::class)
+        ->shallow()
+        ->parameters(['offical_gacha_rates' => 'offical_gacha_rate']);
 });

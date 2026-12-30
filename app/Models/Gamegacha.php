@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
@@ -12,6 +13,7 @@ class Gamegacha extends Model
     protected $fillable = [
         'user_id',
         'socialgame_id',
+        'name',
         'gacha_type',
         'rarity_R',
         'rarity_SR',
@@ -28,6 +30,12 @@ class Gamegacha extends Model
     {
         return $this->belongsTo(Socialgame::class);
     }
+
+    public function officalGachaRates(): HasMany
+    {
+        return $this->hasMany(Offical_Gacha_Rate::class, 'gamegacha_id');
+    }
+
     public function getGachaTypeLabelAttribute(): string
     {
         return match ($this->gacha_type) {
